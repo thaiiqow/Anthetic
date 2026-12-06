@@ -16,8 +16,11 @@
     "dur": 203
   },
   {
-    "title": "Трек другого артиста",
-    "artist": "Другой артист",
-    "src": "music/track3.mp3"
+    "title": "Райские углы",
+    "artist": "ХАБАROV",
+    "album": "22:59",
+    "cover": "covers/copy_D94CCB96-2D4D-47FC-9235-4B8105465926_still.jpeg",
+    "src": "music/raiskiyeugly.mp3",
+    "dur": 203
   }
 ]
