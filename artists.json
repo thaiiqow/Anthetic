@@ -8,5 +8,15 @@
     "listeners": 1200,
     "monthly": 45000,
     "plays": 380000
+  },
+{
+    "name": "ХАБАROV",
+    "avatar": "artists/IMG_3239.jpeg",
+    "banner": "artists/IMG_3239.jpeg",
+    "bio": "исполнитель?",
+    "genres": "digicore",
+    "listeners": 1200,
+    "monthly": 45000,
+    "plays": 380000
   }
 ]
