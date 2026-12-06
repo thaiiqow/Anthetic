@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Зазаведение",
+    "artist": "whitek3d",
+    "src": "music/zazavedeniewhitek3d.mp3",
+    "dur": 185
+  },
+  {
+    "title": "Второй трек",
+    "artist": "Имя артиста",
+    "album": "Название альбома",
+    "src": "music/track2.mp3",
+    "dur": 203
+  },
+  {
+    "title": "Трек другого артиста",
+    "artist": "Другой артист",
+    "src": "music/track3.mp3"
+  }
+]
