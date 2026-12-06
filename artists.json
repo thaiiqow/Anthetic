@@ -19,7 +19,17 @@
     "monthly": 45000,
     "plays": 380000
   },
-{
+  {
+    "name": "ONDA ANDAR",
+    "avatar": "artists/IMG_3726.jpeg",
+    "banner": "artists/IMG_3726.jpeg",
+    "bio": "",
+    "genres": "Rap/Hip-hop",
+    "listeners": 1200,
+    "monthly": 45000,
+    "plays": 380000
+  },
+  {
     "name": "ХАБАROV",
     "avatar": "artists/IMG_3239.jpeg",
     "banner": "artists/IMG_3239.jpeg",
