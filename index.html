@@ -158,6 +158,35 @@ function step(d){if(!S.q.length)return;S.i=S.sh&&d>0?Math.floor(Math.random()*S.
 au.ontimeupdate=()=>{const s=$('#sk');if(s&&au.duration&&document.activeElement!=s){s.value=au.currentTime/au.duration*1000;$('#ct').textContent=fmt(au.currentTime)}};
 au.onloadedmetadata=()=>{const d=$('#dt');d&&(d.textContent=fmt(au.duration))};
 au.onended=()=>S.rp==2?(au.currentTime=0,au.play()):(S.i==S.q.length-1&&!S.rp&&!S.sh)?(S.on=false,pu()):step(1);
+// ---------- экран блокировки / Media Session ----------
+function ms(){
+  const m=navigator.mediaSession;if(!m)return;
+  const t=cur();if(!t)return;
+  let art;
+  if(t.cover){
+    art=[{src:new URL(t.cover,location.href).href,sizes:'512x512'}];
+  }else{
+    const c=document.createElement('canvas');c.width=c.height=512;
+    const x=c.getContext('2d'),h=hs(t.title+t.a),g=x.createLinearGradient(0,0,512,512);
+    g.addColorStop(0,`hsl(${205+h%30} ${15+h%30}% ${30+h%28}%)`);
+    g.addColorStop(1,`hsl(${215+h%20} 22% ${8+h%12}%)`);
+    x.fillStyle=g;x.fillRect(0,0,512,512);
+    x.fillStyle='rgba(255,255,255,.85)';x.font='bold 240px sans-serif';
+    x.textAlign='center';x.textBaseline='middle';x.fillText(t.title[0],256,270);
+    art=[{src:c.toDataURL('image/png'),sizes:'512x512',type:'image/png'}];
+  }
+  m.metadata=new MediaMetadata({title:t.title,artist:AR[t.a][0],album:t.al==0?AR[t.a][3]:'Singles',artwork:art});
+  [['play',()=>{au.play();S.on=true;pu()}],
+   ['pause',()=>{au.pause();S.on=false;pu()}],
+   ['previoustrack',()=>step(-1)],
+   ['nexttrack',()=>step(1)],
+   ['seekto',d=>{au.currentTime=d.seekTime}],
+   ['seekbackward',null],['seekforward',null]
+  ].forEach(([k,f])=>{try{m.setActionHandler(k,f)}catch{}});
+}
+au.addEventListener('play',()=>{ms();navigator.mediaSession&&(navigator.mediaSession.playbackState='playing')});
+au.addEventListener('pause',()=>{navigator.mediaSession&&(navigator.mediaSession.playbackState='paused')});
+au.addEventListener('timeupdate',()=>{try{au.duration&&navigator.mediaSession.setPositionState({duration:au.duration,position:au.currentTime,playbackRate:1})}catch{}});
 // ---------- search ----------
 function sdraw(){const sd=$('#sd'),v=$('#si')?.value??S.sq;sd.innerHTML=`<div class="gap" style="justify-content:space-between"><b style="font-size:17px">Поиск</b><button class="ib" data-a="sclose">${ic('x',18)}</button></div><input class="inp" id="si" placeholder="Артист, трек, альбом…" value="${e(v)}"><div class="ch" style="margin:6px 0">${['Anthetic','Яндекс Музыка','SoundCloud','Spotify'].map(s=>`<button class="${S.src==s?'on':''}" data-a="src" data-v="${s}">${s}</button>`).join('')}</div>${chips('sf',[['all','Все'],['tr','Песни'],['ar','Артисты'],['alb','Альбомы'],['pl','Плейлисты']],S.sf)}<div id="sr"></div>`;sres()}
 function sres(){const q=($('#si')?.value||'').trim().toLowerCase();S.sq=q;let h='';if(S.src!='Anthetic')h+=`<div class="mu glass card" style="padding:12px;margin-bottom:10px">Подключение к «${S.src}» не настроено (нужен API-адаптер в providers). Показан каталог Anthetic.</div>`;
