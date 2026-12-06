@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anthetic</title>
+<style>
+:root{--bg:#050505;--c1:#151515;--c2:#202020;--ac:#91C9F5;--mu:rgba(255,255,255,.55);--bd:rgba(255,255,255,.12);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;scrollbar-width:thin;scrollbar-color:#333 transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:#fff;font:14px/1.35 -apple-system,"Segoe UI",Inter,Roboto,sans-serif;position:relative}
+body::before,body::after{content:"";position:fixed;width:50vmax;height:50vmax;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;pointer-events:none}
+body::before{background:#2c5d86;top:-20vmax;left:10vmax}body::after{background:#3b3b4d;bottom:-25vmax;right:-10vmax}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:#fff}
+.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.04),0 12px 40px rgba(0,0,0,.45)}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:72px 1fr;gap:12px;height:100%;padding:12px}
+.side{border-radius:24px;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px}
+.side .sp{flex:1}.logo{color:var(--ac);margin-bottom:10px}
+.ni{position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--mu);transition:.25s}
+.ni:hover{background:rgba(255,255,255,.1);color:#fff}
+.ni.on{background:rgba(145,201,245,.18);color:var(--ac);box-shadow:inset 0 0 0 1px rgba(145,201,245,.35)}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:54px;top:50%;transform:translateY(-50%);background:#202020;border:1px solid var(--bd);padding:5px 10px;border-radius:10px;font-size:12px;white-space:nowrap;z-index:99;pointer-events:none}
+.main{overflow-y:auto;overflow-x:hidden;border-radius:24px;padding:4px 4px 130px}
+.pg{animation:up .4s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+h1{font-size:34px;font-weight:900;letter-spacing:-.02em}h2{font-size:19px;font-weight:800;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.mu{color:var(--mu);font-size:12px}.ac{color:var(--ac)}.gap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero{border-radius:22px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(110deg,rgba(145,201,245,.22),rgba(255,255,255,.04))}
+.btn{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--bd);font-weight:600;display:inline-flex;gap:6px;align-items:center;transition:.2s}
+.btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:var(--ac)}
+.rb{width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;transition:.2s;flex:none}.rb:hover{transform:scale(1.08);background:var(--ac)}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+.card{border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.code{flex:1;background:rgba(0,0,0,.4);border-radius:12px;padding:11px;text-align:center;letter-spacing:.35em;font-family:ui-monospace,monospace;font-weight:700}
+.cv{display:grid;place-items:center;border-radius:14px;aspect-ratio:1;font-weight:900;font-size:28px;color:rgba(255,255,255,.85);overflow:hidden;position:relative;flex:none}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.22),transparent 45%)}
+.av{border-radius:50%}.sm{width:44px;font-size:16px;border-radius:10px}
+.hs{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.ar{flex:none;width:96px;text-align:center;cursor:pointer;scroll-snap-align:start;transition:.25s}.ar:hover{transform:translateY(-4px)}.ar .cv{width:96px;font-size:34px}
+.ar b{display:block;margin-top:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al{flex:none;width:130px;cursor:pointer;transition:.25s}.al:hover{transform:translateY(-4px)}.al .cv{width:130px}.al b,.pc b{display:block;margin-top:7px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);column-gap:18px}
+.row{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:14px;cursor:pointer;transition:.2s;min-width:0}
+.row:hover,.row.cur{background:rgba(255,255,255,.08)}.row.cur .t{color:var(--ac)}
+.row .i{flex:1;min-width:0}.row .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .n{width:22px;text-align:center;color:var(--mu);font-size:12px}
+.ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mu);transition:.2s;flex:none}.ib:hover{color:#fff;background:rgba(255,255,255,.12)}.ib.on{color:var(--ac)}
+.ch{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ch button{padding:7px 15px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--bd);font-size:13px;transition:.2s}.ch button.on{background:#fff;color:#000;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.pc{cursor:pointer;transition:.25s}.pc:hover{transform:translateY(-4px)}.pc .cv{width:100%}
+.pc .ac2{display:flex;gap:4px;margin-top:6px}.pc .ac2 .ib{width:30px;height:30px}
+.pl{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:32px;margin-top:14px}.pl .cv{width:100%;font-size:70px;border-radius:22px}
+.ban{border-radius:26px;padding:70px 28px 26px;display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}.ban .cv{width:130px;font-size:48px}
+.inp{width:100%;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--bd);outline:0;margin:6px 0}.inp:focus{border-color:var(--ac)}
+.player{position:fixed;z-index:20;left:96px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:22px;padding:10px 16px;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:14px;align-items:center}
+.player .cv{width:48px;border-radius:10px;font-size:16px}.pc3{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{display:flex;gap:8px;align-items:center;width:100%;font-size:11px;color:var(--mu)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:9px;background:rgba(255,255,255,.2);flex:1;outline:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff}
+.sd{position:fixed;z-index:15;left:96px;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 110px));border-radius:24px;padding:18px;overflow-y:auto;transform:translateX(-30px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.sd.on{transform:none;opacity:1;pointer-events:auto}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:up .25s}
+.md{width:min(420px,100%);max-height:80vh;overflow:auto;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pop{position:fixed;z-index:60;border-radius:16px;padding:6px;min-width:190px}.pop button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px}.pop button:hover{background:rgba(255,255,255,.12)}
+#toast{position:fixed;z-index:70;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center}
+#toast div{padding:10px 18px;border-radius:99px;animation:up .3s}
+.sk{border-radius:16px;background:linear-gradient(90deg,#151515,#262626,#151515);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.em{text-align:center;padding:40px 10px;color:var(--mu)}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.pl{grid-template-columns:1fr}.pl .cv{max-width:220px}.player{grid-template-columns:1fr auto}.player .r3{display:none}.bar{display:none}.player.b .bar{display:none}}
+@media(max-width:760px){.app{grid-template-columns:1fr;padding:8px}.side{position:fixed;z-index:30;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));flex-direction:row;justify-content:space-around;padding:6px;border-radius:22px}.side .sp,.logo,.side .hm{display:none}.ni{width:40px;height:40px}[data-tip]:hover::after{display:none}
+.player{left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom,0px))}.sd{left:8px;right:8px;width:auto;bottom:calc(140px + env(safe-area-inset-bottom,0px))}.main{padding-bottom:190px}h1{font-size:26px}.pc3 .ib.hm{display:none}}
+</style></head><body>
+<div class="app"><nav class="side glass" id="nav"></nav><main class="main" id="m"></main></div>
+<div class="sd glass" id="sd"></div><div class="player glass" id="pl"></div><div id="toast"></div>
+<script>
+const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',lib:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',art:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/>',stat:'<path d="M5 20V10M12 20V4M19 20v-7"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',pause:'<path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/>',prev:'<path d="M19 5v14L8 12zM5 5v14" />',next:'<path d="M5 5v14l11-7zM19 5v14"/>',shuf:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',rep:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',heart:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9zM17 8a5 5 0 0 1 0 8"/>',q:'<path d="M3 6h13M3 12h13M3 18h8M18 14v6M15 17h6"/>',more:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',back:'<path d="M15 5l-7 7 7 7"/>',x:'<path d="M5 5l14 14M19 5L5 19"/>',plus:'<path d="M12 5v14M5 12h14"/>',share:'<path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',spark:'<path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="currentColor"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const $=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hs=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const num=n=>n.toLocaleString('ru-RU');
+const cv=(s,c='')=>{const h=hs(s);return `<div class="cv ${c}" style="background:linear-gradient(${h%360}deg,hsl(${205+h%30} ${15+h%30}% ${30+h%28}%),hsl(${215+h%20} 22% ${8+h%12}%))"><b>${e(String(s)[0]||'♪')}</b></div>`};
+// ---------- DATA (замените/дополните через tracks.json) ----------
+const AR=[["Nova Kite","Электроника и инди-поп: мягкие синты, ночной город и тёплые басы.",184230,"Neon Fog"],["Эхо Лета","Русский инди и dream-pop. Гитарные петли и тихий вокал.",92410,"Тёплый шум"],["Mira Vale","Альтернативный R&B с лёгкой электроникой.",301800,"Glass Rooms"],["Тихий Ток","Минималистичный рэп и lo-fi. Музыка для ночной дороги.",57340,"Ночной автобус"],["Glass Harbor","Атмосферный рок и пост-панк из портового города.",128900,"Salt & Static"],["Дымка","Эмбиент, дрилл и эксперименты со звуком.",41200,"Серый свет"]];
+const RAW="Полночь над мостом|0|0|3:12;Silver Lines|0|0|2:48;Late Train|0|1|3:30;Пульс города|0|0|2:56;Лето без адреса|1|0|3:05;Выдох|1|0|2:41;Тёплый шум|1|1|3:22;Остаться|1|0|2:59;Velvet|2|0|3:40;Afterglow|2|0|3:08;Cold Coffee|2|1|2:35;Mirror Talk|2|0|3:51;Ночной автобус|3|0|2:44;Фары|3|0|2:18;Без звонка|3|1|1:57;Тихо и спокойно|3|0|3:02;Salt & Static|4|0|4:01;Harbor Light|4|0|3:34;Rust|4|1|2:50;Undertow|4|0|3:19;Серый свет|5|0|2:37;Туман|5|0|3:45;Шорох|5|1|2:11;Глубина|5|0|3:26";
+let T=RAW.split(';').map((r,i)=>{const[t,a,al,d]=r.split('|');const[m,s]=d.split(':');return{id:'t'+i,title:t,a:+a,al:+al,dur:m*60+ +s,src:`https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${i%16+1}.mp3`}});
+let TM={};const idx=()=>{TM={};T.forEach(t=>TM[t.id]=t)};idx();
+const CP=[["Хиты недели","Mira",24],["Ночной вайб","Даня",30],["Инди-находки","Вика",50],["Старый русский рок","Алина",70],["Дрилл и грайм","Костя",90],["Lo-fi вечер","Mira",110],["Фонк для тренировок","Даня",130],["Русский рэп 2026","Anthetic",150],["Осенний вайб","Anthetic",170],["Ночью в машине","Anthetic",190],["Тусовка","mayorall",210]].map((p,i)=>({id:'c'+i,name:p[0],owner:p[1],ids:T.map((_,j)=>'t'+((j+p[2])%T.length)).slice(0,10+i%8),plays:(hs(p[0])%90000)+1200,likes:hs(p[0]+'l')%900,subs:hs(p[0]+'s')%500}));
+const providers={Anthetic:{search:q=>true}}; // сюда подключаются адаптеры Яндекс/SoundCloud/Spotify: {search(q)=>Promise<Result>}
+// ---------- STATE ----------
+const ld=()=>{try{return JSON.parse(localStorage.getItem('anthetic'))||{}}catch{return{}}},P=ld();
+const S={page:'home',arg:null,stack:[],user:P.user||null,likes:P.likes||[],hist:P.hist||[],pls:P.pls||[],fol:P.fol||[],pll:P.pll||[],subs:P.subs||[],notes:P.notes||[],mood:P.mood||'any',q:[],i:-1,on:false,sh:false,rp:0,load:true,lib:'all',sort:'new',pq:'',sq:'',src:'Anthetic',sf:'all'};
+const sv=()=>{try{localStorage.setItem('anthetic',JSON.stringify(Object.fromEntries(['user','likes','hist','pls','fol','pll','subs','notes','mood'].map(k=>[k,S[k]]))))}catch{}};
+function toast(m){S.notes.unshift(m);S.notes=S.notes.slice(0,30);sv();const d=document.createElement('div');d.className='glass';d.textContent=m;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2600)}
+const au=new Audio();au.volume=.8;au.preload='metadata';
+const cur=()=>TM[S.q[S.i]];
+// ---------- playlists resolve ----------
+const pubs=()=>[...CP,...S.pls.filter(p=>p.pub).map(p=>({...p,owner:S.user?.name||'Вы',plays:0,likes:0,subs:0}))];
+function gp(id){if(id=='fav')return{id,name:'Любимые треки',desc:'Всё, что вы отметили сердечком',ids:S.likes,owner:'Вы'};
+if(id=='rec')return{id,name:'Недавние',desc:'История прослушиваний',ids:[...new Set(S.hist)].slice(0,60),owner:'Вы'};
+if(id=='all')return{id,name:'Загруженные в Anthetic',desc:'Весь каталог из репозитория',ids:T.map(t=>t.id),owner:'Anthetic'};
+if(id=='top')return{id,name:'Популярные в Anthetic',desc:'Чарты каждый день',ids:[...T].sort((a,b)=>hs(b.id)%97-hs(a.id)%97).map(t=>t.id),owner:'Anthetic'};
+if(id[0]=='a'&&id[1]=='l'){const a=+id.split(':')[1],s=id.split(':')[2]=='s';return{id,name:s?AR[a][0]+' — синглы':AR[a][3],desc:'Альбом · '+AR[a][0],ids:T.filter(t=>t.a==a&&t.al==(s?1:0)).map(t=>t.id),owner:AR[a][0]}}
+if(id[0]=='u'){const p=S.pls.find(p=>p.id==id);return p&&{...p,owner:'Вы',own:true}}
+return CP.find(p=>p.id==id)}
+const ctxIds=c=>c=='all'?T.map(t=>t.id):c.startsWith('ar:')?T.filter(t=>t.a==c.slice(3)).map(t=>t.id):(gp(c)||{ids:[]}).ids;
+// ---------- components ----------
+const row=(id,ctx,n)=>{const t=TM[id];if(!t)return'';return `<div class="row${cur()?.id==id?' cur':''}" data-id="${id}" data-a="pt" data-ctx="${ctx}">${n?`<span class="n">${n}</span>`:''}${cv(t.title+t.a,'sm')}<div class="i"><div class="t">${e(t.title)}</div><div class="mu">${e(AR[t.a][0])} · ${fmt(t.dur)}</div></div><button class="ib hm ${S.likes.includes(id)?'on':''}" data-a="lk" data-id="${id}" data-tip="">${ic('heart',17)}</button><button class="ib" data-a="menu" data-id="${id}">${ic('more',18)}</button></div>`};
+const arc=a=>`<div class="ar" data-a="ar" data-id="${a}">${cv(AR[a][0],'av')}<b>${e(AR[a][0])}</b><span class="mu">${T.filter(t=>t.a==a).length} трек.</span></div>`;
+const alc=(a,s)=>`<div class="al" data-a="open" data-id="al:${a}${s?':s':''}">${cv(AR[a][3]+s,'')}<b>${e(s?AR[a][0]+' — синглы':AR[a][3])}</b><span class="mu">${AR[a][0]}</span></div>`;
+const pcard=(id,sub,ex='')=>{const p=gp(id);return `<div class="pc"><div data-a="open" data-id="${id}">${cv(p.name)}<b>${e(p.name)}</b><span class="mu">${sub||p.ids.length+' треков'}</span></div>${ex}</div>`};
+const chips=(k,list,v)=>`<div class="ch">${list.map(([a,l])=>`<button class="${v==a?'on':''}" data-a="tg" data-k="${k}" data-v="${a}">${l}</button>`).join('')}</div>`;
+const empty=(t,b)=>`<div class="em glass card">${ic('lib',34)}<div>${t}</div>${b||''}</div>`;
+const skel=()=>`<div class="sk" style="height:90px"></div><div class="g2"><div class="sk" style="height:170px"></div><div class="sk" style="height:170px"></div></div><div class="gap" style="margin-top:26px">${'<div class="sk" style="width:96px;height:96px;border-radius:50%"></div>'.repeat(7)}</div>`;
+const code=()=>hs(S.user?.email||'guest').toString(36).toUpperCase().padEnd(8,'X').slice(0,8);
+// ---------- pages ----------
+const PG={
+home:()=>`<div class="hero glass"><div><h1>Моя волна</h1><p class="mu">Персональное радио по вкусу</p></div><div class="gap"><button class="btn" data-a="wset">${ic('set',16)}Настроить</button><button class="rb" data-a="wave" data-tip="">${ic('play',24)}</button></div></div>
+<div class="g2"><div class="card glass"><div class="gap" style="justify-content:space-between"><b>Пригласи друга — слушайте вместе</b><span class="mu">до 5 друзей</span></div><div class="gap"><div class="code">${code()}</div><button class="btn" data-a="copy">${ic('copy',15)}Копировать</button><button class="btn w" data-a="share">${ic('share',15)}Поделиться</button></div><span class="mu">Друзей: 0 из 5</span></div>
+<div class="card glass" style="flex-direction:row;align-items:center"><div style="width:84px">${cv('Today')}</div><div style="flex:1"><b style="font-size:17px">Слушайте сегодня</b><div class="mu">${T.length} трек. · обновляется каждый день</div></div><button class="btn w" data-a="wave">${ic('play',14)}Слушать</button></div></div>
+<h2>Популярные авторы</h2><div class="hs">${AR.map((_,i)=>arc(i)).join('')}</div>
+<h2>Популярное в Anthetic <button class="ib" data-a="open" data-id="top">${ic('next',18)}</button></h2><div class="tl">${gp('top').ids.slice(0,9).map(i=>row(i,'top')).join('')}</div>
+<h2>Релизы ваших любимых артистов</h2><div class="hs">${AR.map((_,i)=>alc(i,'')+alc(i,'s')).join('')}</div>`,
+lib:()=>{const f=S.lib,us=S.pls.map(p=>pcard(p.id,p.ids.length+' треков · ваш')),sb=S.subs.map(id=>gp(id)&&pcard(id,'Из сообщества')).join('');
+const sys=[['fav','Любимые треки'],['rec','Недавние'],['all','Загруженные в Anthetic']].map(([id])=>pcard(id,gp(id).ids.length+' треков')).join('');
+const als=AR.map((_,i)=>pcard('al:'+i,AR[i][0])).join('');
+return `<h1 style="text-align:center;font-size:24px">Моя музыка</h1>${chips('lib',[['all','Все'],['tr','Треки'],['alb','Альбомы'],['pl','Плейлисты']],f)}`+
+(f=='tr'?(S.likes.length?`<div class="tl" style="grid-template-columns:1fr">${S.likes.map(i=>row(i,'fav')).join('')}</div>`:empty('Пока нет любимых треков — нажмите ♥ у любого трека')):
+`<div class="grid">${f=='all'||f=='pl'?sys+us.join('')+sb+`<div class="pc" data-a="newpl"><div class="cv glass">${ic('plus',34)}</div><b>Создать плейлист</b></div>`:''}${f=='all'||f=='alb'?als:''}</div>`)},
+pl:()=>{const p=gp(S.arg);if(!p)return empty('Плейлист не найден');const q=S.pq.toLowerCase(),ids=p.ids.filter(i=>!q||(TM[i].title+AR[TM[i].a][0]).toLowerCase().includes(q));
+return `<button class="btn" data-a="back">${ic('back',15)}Назад</button><div class="pl"><div>${cv(p.name)}<h1 style="font-size:26px;margin-top:16px">${e(p.name)}</h1><p class="mu" style="margin:6px 0 14px">${p.ids.length} треков · ${e(p.owner)}${p.pub?' · Публичный':''}<br>${e(p.desc||'')}</p><button class="btn w" style="width:100%;justify-content:center;padding:13px" data-a="plplay" data-id="${p.id}">${ic('play',15)}Слушать</button><div class="gap" style="margin-top:12px"><button class="ib glass" data-a="plplay" data-id="${p.id}" data-sh="1">${ic('shuf',17)}</button><button class="ib glass ${S.pll.includes(p.id)?'on':''}" data-a="pll" data-id="${p.id}">${ic('heart',17)}</button>${p.own?`<button class="ib glass" data-a="editpl" data-id="${p.id}">${ic('set',17)}</button>`:`<button class="ib glass" data-a="sub" data-id="${p.id}">${ic(S.subs.includes(p.id)?'x':'plus',17)}</button>`}</div></div><div><h2 style="margin-top:0">Треки</h2><input class="inp" id="pq" placeholder="Поиск в плейлисте" value="${e(S.pq)}"><div id="pr">${ids.length?ids.map((i,n)=>row(i,p.id,n+1)).join(''):empty(p.own?'Плейлист пуст — добавляйте треки через ⋯':'Ничего не найдено')}</div></div></div>`},
+com:()=>{let L=pubs();const k={new:0,plays:'plays',likes:'likes',subs:'subs'}[S.sort];if(k)L=[...L].sort((a,b)=>b[k]-a[k]);else L=[...L].reverse();
+return `<div class="gap" style="justify-content:space-between"><button class="btn" data-a="back">${ic('back',15)}Назад</button><h1 style="font-size:22px">Плейлисты сообщества</h1></div>${chips('sort',[['new','Новые'],['plays','Самые прослушиваемые'],['likes','Больше лайков'],['subs','Больше подписчиков']],S.sort)}<div class="grid">${L.map(p=>pcard(p.id,`${p.ids.length} треков · ${e(p.owner)}<br>${num(p.plays)} прослуш.`,`<div class="ac2"><button class="ib ${S.pll.includes(p.id)?'on':''}" data-a="pll" data-id="${p.id}">${ic('heart',16)}</button><button class="ib ${S.fol.includes(p.owner)?'on':''}" data-a="fol" data-id="${p.owner}" data-tip="">${ic('user',16)}</button><button class="ib ${S.subs.includes(p.id)?'on':''}" data-a="sub" data-id="${p.id}">${ic(S.subs.includes(p.id)?'x':'plus',16)}</button></div>`)).join('')}</div><div style="margin-top:20px"><button class="btn w" data-a="newpl" data-pub="1">${ic('plus',15)}Создать публичный плейлист</button></div>`},
+arts:()=>`<h1 style="font-size:24px">Артисты</h1><h2 style="margin-top:10px"> </h2><div class="grid">${AR.map((_,i)=>`<div class="pc" data-a="ar" data-id="${i}">${cv(AR[i][0],'av')}<b style="text-align:center">${e(AR[i][0])}</b></div>`).join('')}</div>`,
+ar:()=>{const a=+S.arg,A=AR[a];return `<div class="ban glass" style="background:linear-gradient(160deg,hsl(${205+hs(A[0])%30} 30% 30%),#0a0a0a)"><button class="btn" data-a="back" style="position:absolute;margin-top:-52px">${ic('back',15)}Назад</button>${cv(A[0],'av')}<div><h1 style="font-size:44px">${e(A[0])}</h1><span class="mu">${T.filter(t=>t.a==a).length} трека в Anthetic</span></div></div>
+<div class="gap" style="margin:16px 0"><button class="btn w" data-a="plplay" data-id="ar:${a}">${ic('play',15)}Слушать</button><button class="btn ${S.fol.includes(A[0])?'w':''}" data-a="fol" data-id="${A[0]}">${S.fol.includes(A[0])?'Вы подписаны':'Подписаться'}</button></div>
+<div class="gap" style="gap:40px"><div><span class="mu">Слушателей за 30 дней</span><h1 style="font-size:28px">${num(A[2]%900+20)}</h1></div><div><span class="mu">Слушателей в месяц</span><h1 style="font-size:28px">${num(A[2])}</h1></div><div><span class="mu">Прослушиваний</span><h1 style="font-size:28px">${num(A[2]*7)}</h1></div></div>
+<h2>Об артисте</h2><p style="max-width:640px;color:#ddd">${e(A[1])}</p><h2>Популярные треки</h2><div class="tl" style="grid-template-columns:repeat(2,1fr)">${T.filter(t=>t.a==a).map(t=>row(t.id,'ar:'+a)).join('')}</div>
+<h2>Альбомы</h2><div class="hs">${alc(a,'')}</div><h2>Синглы</h2><div class="hs">${alc(a,'s')}</div>`},
+top:()=>PG.pl(),
+stat:()=>{const c={};S.hist.forEach(i=>{const a=TM[i]?.a;if(a>=0)c[a]=(c[a]||0)+1});const tm=S.hist.reduce((s,i)=>s+(TM[i]?.dur||0),0);const top=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+return `<h1 style="font-size:24px">Статистика</h1><div class="g2" style="margin-top:16px"><div class="card glass"><span class="mu">Прослушиваний</span><h1>${S.hist.length}</h1></div><div class="card glass"><span class="mu">Минут музыки</span><h1>${Math.round(tm/60)}</h1></div></div><h2>Любимые артисты</h2>${top.length?top.map(([a,n])=>`<div class="row" data-a="ar" data-id="${a}">${cv(AR[a][0],'sm av')}<div class="i"><div class="t">${AR[a][0]}</div><div class="mu">${n} прослуш.</div></div></div>`).join(''):empty('Включите пару треков — здесь появится статистика')}`},
+me:()=>`<h1 style="font-size:24px">Профиль и настройки</h1><div class="card glass" style="margin-top:16px;flex-direction:row;align-items:center">${cv(S.user?.name||'Гость','av')}<div style="flex:1"><b style="font-size:18px">${e(S.user?.name||'Гость')}</b><div class="mu">${e(S.user?.email||'Не вошли в аккаунт')}</div></div><button class="btn" data-a="${S.user?'logout':'auth'}">${S.user?'Выйти':'Войти'}</button></div>
+<h2>История прослушиваний</h2>${S.hist.length?[...S.hist].reverse().slice(0,15).map(i=>row(i,'rec')).join(''):empty('История пуста')}<h2>Данные</h2><div class="gap"><button class="btn" data-a="wset">Настроить волну</button><button class="btn" data-a="clear">Сбросить все данные</button></div><p class="mu" style="margin-top:14px">Данные хранятся локально в браузере. Каталог берётся из tracks.json в репозитории.</p>`};
+// ---------- render ----------
+const NAV=[['home','home','Главная'],['search','search','Поиск'],['lib','lib','Моя музыка'],['arts','art','Артисты'],['stat','stat','Статистика']];
+function nav(){const on=S.page=='pl'||S.page=='com'||S.page=='top'?'lib':S.page=='ar'?'arts':S.page;$('#nav').innerHTML=`<div class="logo">${ic('spark',30)}</div>${NAV.map(([p,i,t])=>`<button class="ni ${on==p||(p=='search'&&$('#sd').classList.contains('on'))?'on':''}" data-a="${p=='search'?'sopen':'nav'}" data-p="${p}" data-tip="${t}">${ic(i)}</button>`).join('')}<div class="sp"></div><button class="ni hm" data-a="bell" data-tip="Уведомления">${ic('bell')}</button><button class="ni ${S.page=='me'?'on':''}" data-a="nav" data-p="me" data-tip="Настройки">${ic('set')}</button><button class="ni" data-a="nav" data-p="me" data-tip="Профиль">${ic('user')}</button>`}
+function render(){$('#m').innerHTML=`<div class="pg">${S.load?skel():PG[S.page]()}</div>`;$('#m').scrollTop=0;nav()}
+function go(p,a=null){S.stack.push([S.page,S.arg]);S.page=p;S.arg=a;S.pq='';render()}
+// ---------- player ----------
+function pu(){const t=cur();$('#pl').innerHTML=t?`<div class="gap" style="flex-wrap:nowrap;min-width:0">${cv(t.title+t.a)}<div style="min-width:0"><div class="t" style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(t.title)}</div><div class="mu">${e(AR[t.a][0])}</div></div><button class="ib ${S.likes.includes(t.id)?'on':''}" data-a="lk" data-id="${t.id}">${ic('heart',18)}</button></div>
+<div class="pc3"><div class="gap" style="gap:6px;flex-wrap:nowrap"><button class="ib hm ${S.sh?'on':''}" data-a="shuf">${ic('shuf',17)}</button><button class="ib" data-a="prev">${ic('prev',20)}</button><button class="rb" style="width:42px;height:42px" data-a="pp">${ic(S.on?'pause':'play',18)}</button><button class="ib" data-a="next">${ic('next',20)}</button><button class="ib hm ${S.rp?'on':''}" data-a="rep">${ic('rep',17)}${S.rp==2?'<small>1</small>':''}</button></div><div class="bar"><span id="ct">0:00</span><input type="range" id="sk" min="0" max="1000" value="0"><span id="dt">${fmt(t.dur)}</span></div></div>
+<div class="gap r3" style="justify-content:flex-end;flex-wrap:nowrap"><button class="ib" data-a="queue">${ic('q',18)}</button>${ic('vol',18)}<input type="range" id="vl" min="0" max="100" value="${au.volume*100}" style="max-width:90px"></div>`:`<div class="mu" style="grid-column:1/-1;text-align:center">${ic('spark',16)} Выберите трек, чтобы начать</div>`;
+document.querySelectorAll('.row').forEach(r=>r.classList.toggle('cur',r.dataset.id==t?.id))}
+function playQ(ids,i){if(!ids.length)return toast('Здесь пока нет треков');S.q=ids;S.i=i;load()}
+function load(){const t=cur();au.src=t.src;au.play().then(()=>{S.on=true;pu()}).catch(()=>{S.on=false;pu();toast('Не удалось воспроизвести: проверьте файл или сеть')});S.hist.push(t.id);S.hist=S.hist.slice(-300);sv();S.on=true;pu()}
+function step(d){if(!S.q.length)return;S.i=S.sh&&d>0?Math.floor(Math.random()*S.q.length):(S.i+d+S.q.length)%S.q.length;load()}
+au.ontimeupdate=()=>{const s=$('#sk');if(s&&au.duration&&document.activeElement!=s){s.value=au.currentTime/au.duration*1000;$('#ct').textContent=fmt(au.currentTime)}};
+au.onloadedmetadata=()=>{const d=$('#dt');d&&(d.textContent=fmt(au.duration))};
+au.onended=()=>S.rp==2?(au.currentTime=0,au.play()):(S.i==S.q.length-1&&!S.rp&&!S.sh)?(S.on=false,pu()):step(1);
+// ---------- search ----------
+function sdraw(){const sd=$('#sd'),v=$('#si')?.value??S.sq;sd.innerHTML=`<div class="gap" style="justify-content:space-between"><b style="font-size:17px">Поиск</b><button class="ib" data-a="sclose">${ic('x',18)}</button></div><input class="inp" id="si" placeholder="Артист, трек, альбом…" value="${e(v)}"><div class="ch" style="margin:6px 0">${['Anthetic','Яндекс Музыка','SoundCloud','Spotify'].map(s=>`<button class="${S.src==s?'on':''}" data-a="src" data-v="${s}">${s}</button>`).join('')}</div>${chips('sf',[['all','Все'],['tr','Песни'],['ar','Артисты'],['alb','Альбомы'],['pl','Плейлисты']],S.sf)}<div id="sr"></div>`;sres()}
+function sres(){const q=($('#si')?.value||'').trim().toLowerCase();S.sq=q;let h='';if(S.src!='Anthetic')h+=`<div class="mu glass card" style="padding:12px;margin-bottom:10px">Подключение к «${S.src}» не настроено (нужен API-адаптер в providers). Показан каталог Anthetic.</div>`;
+if(!q){$('#sr').innerHTML=h+`<div class="em">Начните вводить запрос</div>`;return}
+const tr=T.filter(t=>(t.title+AR[t.a][0]+AR[t.a][3]).toLowerCase().includes(q)),ar=AR.map((a,i)=>i).filter(i=>AR[i][0].toLowerCase().includes(q)),alb=ar.length?ar:AR.map((a,i)=>i).filter(i=>AR[i][3].toLowerCase().includes(q)),pl=pubs().filter(p=>p.name.toLowerCase().includes(q)),f=S.sf,s=k=>f=='all'||f==k;
+if(!tr.length&&!ar.length&&!pl.length&&!alb.length){$('#sr').innerHTML=h+`<div class="em">Ничего не найдено</div>`;return}
+if(s('ar')&&ar.length)h+=`<h2 style="margin-top:8px">Лучший результат</h2>${ar.map(i=>`<div class="row glass" data-a="ar" data-id="${i}">${cv(AR[i][0],'sm av')}<div class="i"><div class="t">${AR[i][0]}</div><div class="mu">${T.filter(t=>t.a==i).length} трек. · ${num(AR[i][2])} слуш.</div></div><button class="rb" style="width:38px;height:38px" data-a="plplay" data-id="ar:${i}">${ic('play',15)}</button></div>`).join('')}`;
+if(s('tr')&&tr.length)h+=`<h2>Треки</h2>${tr.slice(0,f=='tr'?30:5).map(t=>row(t.id,'one')).join('')}`;
+if(s('alb')&&alb.length)h+=`<h2>Альбомы</h2><div class="hs">${alb.map(i=>alc(i,'')).join('')}</div>`;
+if(s('pl')&&pl.length)h+=`<h2>Плейлисты</h2><div class="hs">${pl.map(p=>`<div class="al" data-a="open" data-id="${p.id}">${cv(p.name)}<b>${e(p.name)}</b><span class="mu">${p.owner}</span></div>`).join('')}</div>`;
+$('#sr').innerHTML=h}
+// ---------- ui helpers ----------
+function modal(h,ok){const m=document.createElement('div');m.className='ov';m.innerHTML=`<div class="md glass">${h}</div>`;m.onclick=ev=>{if(ev.target==m)m.remove()};document.body.appendChild(m);m.querySelector('input')?.focus();m.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>m.remove());m.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{if(ok(m,b)!==false)m.remove()});return m}
+const ask=(t,v,cb,x='')=>modal(`<h3>${t}</h3><input class="inp" value="${e(v)}" maxlength="40">${x}<div class="gap" style="justify-content:flex-end"><button class="btn" data-cl>Отмена</button><button class="btn w" data-ok>Готово</button></div>`,m=>{const s=m.querySelector('input').value.trim();if(!s)return false;cb(s,m)});
+function pop(x,y,id){rm();const d=document.createElement('div');d.id='pop';d.className='pop glass';d.innerHTML=`<button data-a="lk" data-id="${id}">${S.likes.includes(id)?'Убрать из избранного':'В избранное'}</button><button data-a="enq" data-id="${id}">В очередь</button>${S.pls.map(p=>`<button data-a="addp" data-id="${id}" data-p="${p.id}">+ ${e(p.name)}</button>`).join('')}<button data-a="ar" data-id="${TM[id].a}">К артисту</button>`;document.body.appendChild(d);d.style.left=Math.min(x,innerWidth-210)+'px';d.style.top=Math.min(y,innerHeight-d.offsetHeight-10)+'px'}
+const rm=()=>$('#pop')?.remove();
+function auth(){modal(`<h3>Вход в Anthetic</h3><input class="inp" id="an" placeholder="Имя" maxlength="30"><input class="inp" id="ae" type="email" placeholder="Email"><div class="mu">Профиль сохраняется локально в этом браузере.</div><div class="gap" style="justify-content:flex-end"><button class="btn" data-cl>Гость</button><button class="btn w" data-ok>Войти / Регистрация</button></div>`,m=>{const n=m.querySelector('#an').value.trim(),em=m.querySelector('#ae').value.trim();if(!n||!/\S+@\S+/.test(em))return toast('Введите имя и корректный email'),false;S.user={name:n,email:em};sv();toast('Добро пожаловать, '+n);render()})}
+const bump=(k,v)=>{const i=S[k].indexOf(v);i<0?S[k].push(v):S[k].splice(i,1);sv();return i<0};
+// ---------- actions ----------
+function act(a,d,el){const ov=el.closest('.ov');if(ov&&['qi','open','ar'].includes(a))ov.remove();
+switch(a){
+case'nav':$('#sd').classList.remove('on');S.stack=[];S.page=d.p;S.arg=null;render();break;
+case'back':{const p=S.stack.pop();p?(S.page=p[0],S.arg=p[1]):(S.page='home');S.pq='';render();break}
+case'pt':{const l=d.ctx=='one'?[d.id]:ctxIds(d.ctx),i=l.indexOf(d.id);playQ(l,i<0?0:i);break}
+case'plplay':{S.sh=!!d.sh;const l=ctxIds(d.id);playQ(S.sh?[...l].sort(()=>Math.random()-.5):l,0);break}
+case'wave':{let l=T.map(t=>t.id).filter((_,i)=>S.mood=='any'||(S.mood=='calm')==(i%2==0)).sort(()=>Math.random()-.5);playQ(l,0);break}
+case'wset':modal(`<h3>Настроить волну</h3><div class="ch">${[['any','Любое'],['calm','Спокойное'],['energy','Энергичное']].map(([k,l])=>`<button class="${S.mood==k?'on':''}" data-ok data-k="${k}">${l}</button>`).join('')}</div>`,(m,b)=>{S.mood=b.dataset.k;sv();toast('Волна: '+b.textContent)});break;
+case'open':case'ar':$('#sd').classList.remove('on');go(a=='ar'?'ar':d.id=='top'?'top':'pl',a=='ar'?d.id:d.id);break;
+case'lk':{const on=bump('likes',d.id);toast(on?'Добавлено в избранное':'Убрано из избранного');pu();if(['lib','pl'].includes(S.page)){const y=$('#m').scrollTop;render();$('#m').scrollTop=y}else document.querySelectorAll(`.row[data-id="${d.id}"] .ib.hm`).forEach(b=>b.classList.toggle('on',on));break}
+case'menu':{const r=el.getBoundingClientRect();pop(r.left-150,r.bottom,d.id);break}
+case'enq':S.q.push(d.id);if(S.i<0){S.i=0;load()}toast('Добавлено в очередь');break;
+case'addp':{const p=S.pls.find(p=>p.id==d.p);if(!p.ids.includes(d.id))p.ids.push(d.id);sv();toast('Добавлено в «'+p.name+'»');break}
+case'tg':S[d.k]=d.v;if(d.k=='sf'){sdraw()}else{const y=$('#m').scrollTop;render();$('#m').scrollTop=y}break;
+case'newpl':{const pub=!!d.pub;ask(pub?'Новый публичный плейлист':'Новый плейлист','',s=>{S.pls.push({id:'u'+Date.now(),name:s,desc:'Мой плейлист',ids:[],pub});sv();toast('Плейлист создан');S.page=pub?'com':'lib';render()});break}
+case'editpl':{const p=gp(d.id);ask('Редактировать',p.name,(s,m)=>{const o=S.pls.find(x=>x.id==d.id);o.name=s;o.pub=m.querySelector('#pb').checked;sv();render()},`<label class="gap"><input type="checkbox" id="pb" ${p.pub?'checked':''}> Публичный</label><button class="btn" data-ok data-del="1" onclick="S.pls=S.pls.filter(x=>x.id!='${d.id}');sv();S.page='lib';render();toast('Плейлист удалён')">Удалить плейлист</button>`);break}
+case'pll':{const on=bump('pll',d.id);toast(on?'Лайк поставлен':'Лайк снят');const y=$('#m').scrollTop;render();$('#m').scrollTop=y;break}
+case'fol':{const on=bump('fol',d.id);toast(on?'Вы подписались на '+d.id:'Подписка отменена');const y=$('#m').scrollTop;render();$('#m').scrollTop=y;break}
+case'sub':{const on=bump('subs',d.id);toast(on?'Добавлено в медиатеку':'Убрано из медиатеки');const y=$('#m').scrollTop;render();$('#m').scrollTop=y;break}
+case'copy':navigator.clipboard?.writeText(code()).then(()=>toast('Код скопирован'),()=>toast('Код: '+code()));break;
+case'share':{const t='Слушай музыку в Anthetic! Код друга: '+code();navigator.share?navigator.share({text:t}).catch(()=>{}):(navigator.clipboard?.writeText(t),toast('Приглашение скопировано'));break}
+case'sopen':{const sd=$('#sd');sd.classList.toggle('on');sd.classList.contains('on')&&(sdraw(),$('#si').focus());nav();break}
+case'sclose':$('#sd').classList.remove('on');nav();break;
+case'src':S.src=d.v;sdraw();break;
+case'bell':modal(`<h3>Уведомления</h3>${S.notes.length?S.notes.map(n=>`<div class="row">${e(n)}</div>`).join(''):'<div class="em">Пока тихо</div>'}<button class="btn" data-cl>Закрыть</button>`);break;
+case'auth':auth();break;
+case'logout':S.user=null;sv();render();break;
+case'clear':localStorage.removeItem('anthetic');location.reload();break;
+case'pp':S.on?au.pause():au.play();S.on=!S.on;pu();break;
+case'prev':au.currentTime>3?au.currentTime=0:step(-1);break;
+case'next':step(1);break;
+case'shuf':S.sh=!S.sh;pu();break;
+case'rep':S.rp=(S.rp+1)%3;pu();toast(['Повтор выключен','Повтор очереди','Повтор трека'][S.rp]);break;
+case'queue':modal(`<h3>Очередь</h3>${S.q.map((id,i)=>`<div class="row ${i==S.i?'cur':''}" data-a="qi" data-i="${i}"><span class="n">${i+1}</span><div class="i"><div class="t">${e(TM[id].title)}</div><div class="mu">${AR[TM[id].a][0]}</div></div></div>`).join('')||'<div class="em">Очередь пуста</div>'}`);break;
+case'qi':S.i=+d.i;load();break}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b){rm();return}if(b.dataset.a!='menu')rm();ev.stopPropagation();act(b.dataset.a,b.dataset,b)});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id=='si')sres();else if(t.id=='pq'){S.pq=t.value;const p=gp(S.arg),q=S.pq.toLowerCase();$('#pr').innerHTML=p.ids.filter(i=>!q||(TM[i].title+AR[TM[i].a][0]).toLowerCase().includes(q)).map((i,n)=>row(i,p.id,n+1)).join('')||empty('Ничего не найдено')}else if(t.id=='sk'&&au.duration)au.currentTime=t.value/1000*au.duration;else if(t.id=='vl')au.volume=t.value/100});
+// ---------- init ----------
+fetch('tracks.json').then(r=>r.ok?r.json():[]).then(L=>{L.forEach((x,i)=>{let a=AR.findIndex(r=>r[0]==x.artist);if(a<0){AR.push([x.artist,'Артист добавлен через репозиторий Anthetic.',1000+i,x.album||'Singles']);a=AR.length-1}T.push({id:'x'+i,title:x.title,a,al:x.album?0:1,dur:x.dur||0,src:x.src})});idx()}).catch(()=>{});
+pu();render();setTimeout(()=>{S.load=false;render();if(!S.user&&!P.guest){S.guest=1;try{localStorage.setItem('anthetic',JSON.stringify({...ld(),guest:1}))}catch{}auth()}},650);
+</script></body></html>
