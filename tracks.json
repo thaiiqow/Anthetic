@@ -2,16 +2,17 @@
   {
     "title": "Зазаведение",
     "artist": "whitek3d",
-    "album": "MOGG",
+    "album": "ВАЙТИ ТАЙП",
     "cover": "covers/IMG_3715.jpeg",
     "src": "music/zazavedeniewhitek3d.m4a",
     "dur": 185
   },
   {
-    "title": "Второй трек",
-    "artist": "Имя артиста",
-    "album": "Название альбома",
-    "src": "music/track2.mp3",
+    "title": "DOPING",
+    "artist": "whitek3d",
+    "album": "WHITEK3D FIRST FAME",
+    "cover": "covers/IMG_3714.jpeg",
+    "src": "music/dopingwhitek3d.mp3",
     "dur": 203
   },
   {
