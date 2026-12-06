@@ -5,7 +5,7 @@
     "album": "ВАЙТИ ТАЙП",
     "cover": "covers/IMG_3715.jpeg",
     "src": "music/zazavedeniewhitek3d.m4a",
-    "dur": 185
+    "dur": 81
   },
   {
     "title": "DOPING",
@@ -13,7 +13,7 @@
     "album": "WHITEK3D FIRST FAME",
     "cover": "covers/IMG_3714.jpeg",
     "src": "music/dopingwhitek3d.mp3",
-    "dur": 203
+    "dur": 84
   },
   {
     "title": "Райские углы",
@@ -21,6 +21,6 @@
     "album": "22:59",
     "cover": "covers/copy_D94CCB96-2D4D-47FC-9235-4B8105465926_still.jpeg",
     "src": "music/raiskiyeugly.mp3",
-    "dur": 203
+    "dur": 141
   }
 ]
