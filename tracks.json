@@ -13,6 +13,7 @@
     "album": "WHITEK3D FIRST FAME",
     "cover": "covers/IMG_3714.jpeg",
     "src": "music/dopingwhitek3d.mp3",
+    "lyrics": "lyrics/doping.lcr",
     "dur": 84
   },
   {
@@ -30,6 +31,30 @@
     "cover": "covers/IMG_3805.jpeg",
     "src": "music/ochengrustno.mp3",
     "lyrics": "lyrics/ochengrustno.lcr",
+    "dur": 123
+  },
+  {
+    "title": "Die For You",
+    "artist": "The Weeknd",
+    "album": "Die For You",
+    "cover": "covers/IMG_3810.jpeg",
+    "src": "music/cameraxcx.mp3",
+    "dur": 123
+  },
+  {
+    "title": "Camera",
+    "artist": "Charli XCX",
+    "album": "Camera",
+    "cover": "covers/IMG_3811.jpeg",
+    "src": "music/dieforyou.mp3",
+    "dur": 123
+  },
+  {
+    "title": "Gà",
+    "artist": "SIXTYUPTOWN",
+    "album": "Gà",
+    "cover": "covers/IMG_3652.jpeg",
+    "src": "music/gasixty.mp3",
     "dur": 123
   },
   {
