@@ -38,7 +38,7 @@
     "artist": "The Weeknd",
     "album": "Die For You",
     "cover": "covers/IMG_3810.jpeg",
-    "src": "music/cameraxcx.mp3",
+    "src": "music/dieforyou.mp3",
     "dur": 123
   },
   {
@@ -46,7 +46,7 @@
     "artist": "Charli XCX",
     "album": "Camera",
     "cover": "covers/IMG_3811.jpeg",
-    "src": "music/dieforyou.mp3",
+    "src": "music/cameraxcx.mp3",
     "dur": 123
   },
   {
