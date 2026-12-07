@@ -1,5 +1,14 @@
 [
   {
+    "title": "park music =)",
+    "artist": "ONDA ANDAR",
+    "album": "2016",
+    "cover": "covers/IMG_3813.webp",
+    "src": "music/parkmusic.mp3",
+    "lyrics": "lyrics/parkmusic.lcr",
+    "dur": 81
+  },
+  {
     "title": "Зазаведение",
     "artist": "whitek3d",
     "album": "ВАЙТИ ТАЙП",
