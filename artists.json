@@ -1,5 +1,35 @@
 [
   {
+    "name": "SIXTYUPTOWN",
+    "avatar": "artists/IMG_3812.jpeg",
+    "banner": "artists/IMG_3812.jpeg",
+    "bio": "",
+    "genres": "Hanoi",
+    "listeners": 1200,
+    "monthly": 45000,
+    "plays": 380000
+  },
+  {
+    "name": "The Weeknd",
+    "avatar": "artists/0.jpeg",
+    "banner": "artists/0.jpeg",
+    "bio": "",
+    "genres": "0",
+    "listeners": 1200,
+    "monthly": 45000,
+    "plays": 380000
+  },
+  {
+    "name": "Charli XCX",
+    "avatar": "artists/0.jpeg",
+    "banner": "artists/0.jpeg",
+    "bio": "",
+    "genres": "0",
+    "listeners": 1200,
+    "monthly": 45000,
+    "plays": 380000
+  },
+  {
     "name": "whitek3d",
     "avatar": "artists/IMG_3538.jpeg",
     "banner": "artists/IMG_3538.jpeg",
