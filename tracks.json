@@ -24,6 +24,15 @@
     "dur": 84
   },
   {
+    "title": "Очень грустно...",
+    "artist": "HOFMANNITA",
+    "album": "Очень грустно...",
+    "cover": "covers/IMG_3805.jpeg",
+    "src": "music/ochengrustno.mp3",
+    "lyrics": "lyrics/ochengrustno.lcr";
+    "dur": 123
+  },
+  {
     "title": "Райские углы",
     "artist": "ХАБАROV",
     "album": "22:59",
